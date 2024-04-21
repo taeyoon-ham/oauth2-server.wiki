@@ -166,6 +166,8 @@
   - JdbcRegisteredClientRepository 를 customizing 함. (JPA 와 연동하기 위해)
     - OAuth2RegisteredClientServiceImpl
 
+#### OAuth2AuthorizationConsentAuthenticationProvider
+* 동의정보 조회 / 저장, access token 발행
 * OAuth2AuthorizationConsentService : 동의정보 조회 / 저장 interface
   - InMemoryOAuth2AuthorizationConsentService
   - JdbcOAuth2AuthorizationConsentService
@@ -175,5 +177,16 @@
 
 
 ### OAuth2TokenEndpointFilter
-* access token 발급
+* access token, refresh token, id token 발행
+#### OAuth2AuthorizationCodeAuthenticationProvider
+* authorization code 검증, access token, refresh token, id token 발행
+* OAuth2AccessTokenGenerator : token 생성
 
+#### OAuth2RefreshTokenAuthenticationProvider
+* refresh token 검증, access token, refresh token, id token 발행
+* OAuth2AccessTokenGenerator : token 생성
+
+# Customizing
+* OAuth2AuthorizationService, OAuth2AuthorizationConsentService, RegisteredClientRepository 구현체인 JdbcOAuth2AuthorizationService, JdbcOAuth2AuthorizationConsentService, JdbcRegisteredClientRepository 를 참고하여 구현하면 됨.
+
+![화면 캡처 2024-04-21 232854](https://github.com/taeyoon-ham/oauth2-server/assets/165914588/ceceda88-a26d-4cfc-9e1b-6eec92049ae2)
